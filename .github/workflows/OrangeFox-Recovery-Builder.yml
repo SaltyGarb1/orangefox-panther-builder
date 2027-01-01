@@ -58,7 +58,7 @@ permissions:
 jobs:
   build:
     name: Build OFRP by ${{ github.actor }}
-    runs-on: ubuntu24.04
+    runs-on: ubuntu24.0
     if: github.event.repository.owner.id == github.event.sender.id || github.event.repository.owner.type == 'Organization'
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
