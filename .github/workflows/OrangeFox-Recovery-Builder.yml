@@ -119,6 +119,12 @@ jobs:
       run: |
         cd ${GITHUB_WORKSPACE}/OrangeFox/fox_${{ github.event.inputs.MANIFEST_BRANCH }}
         set +e
+        echo "=== DIAG: cwd/panther tree ==="
+        pwd
+        find -L device -maxdepth 4 -path '*/panther/BoardConfig.mk' -ls || true
+        ls -la device/oculus/panther/ 2>&1 | head -20
+        find -L device -name 'AndroidProducts.mk' | head -20
+        echo "=== END DIAG ==="
         source build/envsetup.sh
         export ALLOW_MISSING_DEPENDENCIES=true
         export FOX_BUILD_DEVICE=${{ github.event.inputs.DEVICE_NAME }}
