@@ -52,11 +52,14 @@ on:
         required: true
         default: true
 
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Build OFRP by ${{ github.actor }}
     runs-on: ubuntu-24.04-large
-    if: github.event.repository.owner.id == github.event.sender.id
+    if: github.event.repository.owner.id == github.event.sender.id || github.event.repository.owner.type == 'Organization'
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     permissions:
