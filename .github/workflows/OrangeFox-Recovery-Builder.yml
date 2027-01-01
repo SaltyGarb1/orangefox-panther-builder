@@ -106,8 +106,10 @@ jobs:
     - name: Clone Device Tree
       run: |
         cd ${GITHUB_WORKSPACE}/OrangeFox/fox_${{ github.event.inputs.MANIFEST_BRANCH }}
-        rm -rf ./${{ github.event.inputs.DEVICE_PATH }}
-        git clone --depth=1 ${{ github.event.inputs.DEVICE_TREE }} -b ${{ github.event.inputs.DEVICE_TREE_BRANCH }} ./${{ github.event.inputs.DEVICE_PATH }}
+        rm -rf ./${{ github.event.inputs.DEVICE_PATH }} /tmp/panther_tree
+        git clone --depth=1 ${{ github.event.inputs.DEVICE_TREE }} -b ${{ github.event.inputs.DEVICE_TREE_BRANCH }} /tmp/panther_tree
+        mkdir -p ./${{ github.event.inputs.DEVICE_PATH }}
+        cp -a /tmp/panther_tree/${{ github.event.inputs.DEVICE_PATH }}/. ./${{ github.event.inputs.DEVICE_PATH }}/
         find -L device -maxdepth 4 -path '*/panther/BoardConfig.mk' -ls || true
         cd ${{ github.event.inputs.DEVICE_PATH }}
         echo "COMMIT_ID=$(git rev-parse HEAD)" >> $GITHUB_ENV
